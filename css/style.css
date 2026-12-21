@@ -67,7 +67,6 @@ a {
   background-size: 100% 100%;
   background-position: center top;
   background-repeat: no-repeat;
-  position: relative;
   overflow: hidden;
 }
 
@@ -162,7 +161,6 @@ a {
 .hero-copy p {
   display: inline-block;
   background: rgba(255, 244, 223, 0.74);
-  padding: 0px 0px;
   border-radius: 8px;
   border: 1px solid rgba(230, 216, 195, 0.9);
 }
@@ -241,7 +239,6 @@ a {
 
 .custom-order-visual {
   width: min(920px, 100%);
-  min-height: 0;
   padding: 18px 30px 66px;
   background:
     linear-gradient(rgba(252, 252, 252, 0.8), rgba(252, 252, 252, 0.8)),
@@ -805,12 +802,6 @@ input[type="radio"] {
 
   .custom-order-copy p {
     font-size: 20px;
-  }
-
-  .lesson-intro,
-  .lesson-feature,
-  .lesson-form {
-    width: min(760px, 100%);
   }
 
   .access-map {
