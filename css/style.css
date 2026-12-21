@@ -1056,14 +1056,12 @@ input[type="radio"] {
   letter-spacing: 0.12em;
 }
 
+/* タブレット・スマホの表示調整（基本の指定より後に置く） */
 @media (max-width: 960px) {
   .site-footer {
     grid-template-columns: 1fr;
   }
-}
 
-/* タブレット・スマホの表示調整（基本の指定より後に置く） */
-@media (max-width: 960px) {
   .site-nav {
     gap: 14px 32px;
   }
