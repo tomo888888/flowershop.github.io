@@ -61,10 +61,14 @@ a {
   display: block;
 }
 
+/* トップ以外のページのヘッダー。header-1.png はトップ画像の木目部分を切り出した画像。
+   高さは画像の縦横比に合わせ、文字が入る最低限の高さ（min-height）は確保する */
 .hero-section.order-header {
-  height: 240px !important;
-  background-image: url("../images/top_background.png");
-  background-size: 100% auto;
+  width: 100%;
+  aspect-ratio: 1200 / 196;
+  min-height: 150px;
+  background-image: url("../images/header-1.png");
+  background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
   overflow: hidden;
@@ -820,7 +824,7 @@ input[type="radio"] {
   }
 
   .hero-section.order-header {
-    height: 178px;
+    min-height: 120px;
   }
 
   .order-section {
