@@ -63,8 +63,8 @@ a {
 
 .hero-section.order-header {
   height: 240px !important;
-  background-image: url("../images/header-1.png");
-  background-size: 100% 100%;
+  background-image: url("../images/top_background.png");
+  background-size: 100% auto;
   background-position: center top;
   background-repeat: no-repeat;
   overflow: hidden;
