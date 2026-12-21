@@ -43,6 +43,18 @@ a {
   color: var(--heading-color);
 }
 
+/* ページ見出し（下線つき・中央寄せ）。サイズ・色などは上の共通指定を使う */
+.order-section h1,
+.lesson-section h1,
+.access-section h1,
+.product-section h1 {
+  display: table;
+  margin: 0 auto 32px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--heading-color);
+  text-align: center;
+}
+
 .hero-section {
   position: relative;
   padding: 0;
@@ -102,9 +114,6 @@ a {
 }
 
 .site-title {
-  font-size: var(--heading-size);
-  font-weight: var(--heading-weight);
-  letter-spacing: var(--heading-letter-spacing);
   color: white;
   margin: 0;
   text-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
@@ -160,11 +169,6 @@ a {
 
 .hero-copy h1 {
   margin: 0 0 12px;
-  font-size: var(--heading-size);
-  font-weight: var(--heading-weight);
-  letter-spacing: var(--heading-letter-spacing);
-  color: var(--heading-color);
-  line-height: var(--heading-line-height);
   white-space: nowrap;
   max-width: calc(100vw - 112px);
   overflow: hidden;
@@ -222,17 +226,6 @@ a {
   width: min(980px, calc(100% - 48px));
   margin: 0 auto 34px;
   padding: 24px 0 0;
-  text-align: center;
-}
-
-.order-section h1 {
-  display: inline-block;
-  margin: 0 auto 32px;
-  font-size: 48px;
-  letter-spacing: 0.1em;
-  color: #3f362f;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #3f362f;
   text-align: center;
 }
 
@@ -445,17 +438,6 @@ a {
   color: #111;
 }
 
-.lesson-section h1 {
-  margin: 0 auto 32px;
-  display: table;
-  font-size: 48px;
-  letter-spacing: 0.1em;
-  color: #3f362f;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #3f362f;
-  text-align: center;
-}
-
 .lesson-intro,
 .lesson-feature {
   width: min(760px, 100%);
@@ -624,17 +606,6 @@ input[type="radio"] {
   text-align: center;
 }
 
-.access-section h1 {
-  margin: 0 auto 32px;
-  display: inline-block;
-  font-size: 48px;
-  letter-spacing: 0.1em;
-  color: #3f362f;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #3f362f;
-  text-align: center;
-}
-
 .access-shop-image {
   width: 100%;
   margin: 0 auto 28px;
@@ -677,17 +648,6 @@ input[type="radio"] {
 
 .access-info p:last-child {
   margin-bottom: 0;
-}
-
-.product-section h1 {
-  margin: 0 auto 32px;
-  display: inline-block;
-  font-size: 48px;
-  letter-spacing: 0.1em;
-  color: #3f362f;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #3f362f;
-  text-align: center;
 }
 
 .product-intro {
@@ -860,10 +820,6 @@ input[type="radio"] {
   .flower-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: -40px;
-  }
-
-  .site-footer {
-    grid-template-columns: 1fr;
   }
 }
 
