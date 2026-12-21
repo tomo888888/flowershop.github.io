@@ -312,19 +312,6 @@ a {
   margin-left: 2px;
 }
 
-.product-order-form label,
-.product-order-form legend {
-  margin: 4px 0 1px;
-  font-size: 16px;
-}
-
-.product-order-form input[type="text"],
-.product-order-form input[type="tel"],
-.product-order-form input[type="email"] {
-  height: 31px;
-  padding: 2px 8px;
-}
-
 .order-form label,
 .order-form legend {
   display: block;
