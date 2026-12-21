@@ -837,10 +837,6 @@ input[type="radio"] {
     padding-top: 18px;
   }
 
-  .order-section h1 {
-    font-size: 48px;
-  }
-
   .order-visual {
     min-height: auto;
     padding: 18px 12px 30px;
@@ -867,10 +863,6 @@ input[type="radio"] {
   .lesson-section {
     width: min(100% - 20px, 980px);
     padding-top: 18px;
-  }
-
-  .lesson-section h1 {
-    font-size: 48px;
   }
 
   .lesson-intro,
@@ -911,10 +903,6 @@ input[type="radio"] {
   .access-section {
     width: min(100% - 20px, 980px);
     padding-top: 18px;
-  }
-
-  .access-section h1 {
-    font-size: 48px;
   }
 
   .access-shop-image img {
