@@ -270,6 +270,10 @@ a {
 }
 
 .order-form {
+  /* 注文・教室フォーム共通の部品で使う色（教室フォームは別の値を指定） */
+  --field-border: #9fcda2;
+  --focus-color: #0bb653;
+  --button-color: #08b853;
   width: min(860px, 100%);
   margin: 0 auto;
   padding: 22px 24px 40px;
@@ -312,23 +316,27 @@ a {
   margin-left: 2px;
 }
 
+/* ---- 注文フォーム・教室フォームで共通の部品 ---- */
 .order-form label,
-.order-form legend {
+.order-form legend,
+.lesson-form label,
+.lesson-form legend {
   display: block;
-  margin: 6px 0 2px;
   font-size: 20px;
-  font-weight: 700;
   line-height: 1.4;
 }
 
 .order-form input[type="text"],
 .order-form input[type="tel"],
 .order-form input[type="email"],
-.order-form textarea {
+.order-form textarea,
+.lesson-form input[type="text"],
+.lesson-form input[type="tel"],
+.lesson-form input[type="email"] {
   display: block;
   width: 100%;
   padding: 4px 10px;
-  border: 3px solid #9fcda2;
+  border: 3px solid var(--field-border);
   border-radius: 8px;
   background: white;
   color: #333;
@@ -338,8 +346,50 @@ a {
 
 .order-form input[type="text"],
 .order-form input[type="tel"],
-.order-form input[type="email"] {
+.order-form input[type="email"],
+.lesson-form input[type="text"],
+.lesson-form input[type="tel"],
+.lesson-form input[type="email"] {
   height: 48px;
+}
+
+.order-form input:focus,
+.order-form textarea:focus,
+.lesson-form input:focus {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 1px;
+}
+
+.order-form fieldset,
+.lesson-form fieldset {
+  padding: 0;
+  border: 0;
+}
+
+.order-submit,
+.lesson-submit {
+  border: 0;
+  border-radius: 999px;
+  background: var(--button-color);
+  color: white;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.order-submit:hover,
+.lesson-submit:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+/* ---- 注文フォーム固有の指定 ---- */
+.order-form label,
+.order-form legend {
+  margin: 6px 0 2px;
+  font-weight: 700;
 }
 
 .order-form textarea {
@@ -347,16 +397,8 @@ a {
   resize: vertical;
 }
 
-.order-form input:focus,
-.order-form textarea:focus {
-  outline: 2px solid #0bb653;
-  outline-offset: 1px;
-}
-
 .order-form fieldset {
   margin: 6px 0 2px;
-  padding: 0;
-  border: 0;
 }
 
 .custom-order-form {
@@ -403,20 +445,6 @@ a {
 .order-submit {
   min-width: 120px;
   padding: 8px 32px;
-  border: 0;
-  border-radius: 999px;
-  background: #08b853;
-  color: white;
-  font: inherit;
-  font-size: 20px;
-  line-height: 1.2;
-  cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease;
-}
-
-.order-submit:hover {
-  transform: translateY(-1px);
-  opacity: 0.92;
 }
 
 .lesson-section {
@@ -486,6 +514,9 @@ a {
 }
 
 .lesson-form {
+  --field-border: #aee4b7;
+  --focus-color: #f43c55;
+  --button-color: #f43c55;
   width: min(760px, 100%);
   margin: 0 auto;
   padding: 12px 14px 24px;
@@ -506,32 +537,12 @@ a {
 
 .lesson-form label,
 .lesson-form legend {
-  display: block;
   margin: 8px 0 4px;
-  font-size: 20px;
   font-weight: 400;
-  line-height: 1.4;
-}
-
-.lesson-form input[type="text"],
-.lesson-form input[type="tel"],
-.lesson-form input[type="email"] {
-  display: block;
-  width: 100%;
-  height: 48px;
-  padding: 4px 10px;
-  border: 3px solid #aee4b7;
-  border-radius: 8px;
-  background: white;
-  color: #333;
-  font: inherit;
-  line-height: 1.2;
 }
 
 .lesson-form fieldset {
   margin: 8px 0 0;
-  padding: 0;
-  border: 0;
 }
 
 .lesson-date-list {
@@ -558,28 +569,9 @@ a {
   margin: 0 3px 0 0;
 }
 
-.lesson-form input:focus {
-  outline: 2px solid #f43c55;
-  outline-offset: 1px;
-}
-
 .lesson-submit {
   min-width: 126px;
   padding: 8px 28px;
-  border: 0;
-  border-radius: 999px;
-  background: #f43c55;
-  color: white;
-  font: inherit;
-  font-size: 20px;
-  line-height: 1.2;
-  cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease;
-}
-
-.lesson-submit:hover {
-  transform: translateY(-1px);
-  opacity: 0.92;
 }
 
 input[type="radio"] {
