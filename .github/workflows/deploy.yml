@@ -27,4 +27,6 @@ jobs:
             **/.git*/**
             **/.github*/**
             **/.vscode*/**
+            **/includes/**
+            **/tools/**
             README.md
