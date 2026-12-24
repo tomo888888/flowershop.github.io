@@ -83,13 +83,13 @@ a {
   display: block;
 }
 
-/* トップ以外のページのヘッダー。header-1.png はトップ画像の木目部分を切り出した画像。
+/* トップ以外のページのヘッダー。header-1.jpg はトップ画像の木目部分を切り出した画像。
    高さは画像の縦横比に合わせ、文字が入る最低限の高さ（min-height）は確保する */
 .hero-section.order-header {
   width: 100%;
   aspect-ratio: 1200 / 196;
   min-height: 150px;
-  background-image: url("../images/header-1.png");
+  background-image: url("../images/header-1.jpg");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -412,7 +412,7 @@ a {
   padding: 40px 30px 48px;
   background:
     linear-gradient(rgba(252, 252, 252, 0.86), rgba(252, 252, 252, 0.86)),
-    url("../images/order-21.png") center / cover no-repeat;
+    url("../images/order-21.jpg") center / cover no-repeat;
 }
 
 .custom-order-visual {
@@ -420,7 +420,7 @@ a {
   padding: 48px 30px 64px;
   background:
     linear-gradient(rgba(252, 252, 252, 0.86), rgba(252, 252, 252, 0.86)),
-    url("../images/custom-1.png") center / cover no-repeat;
+    url("../images/custom-1.jpg") center / cover no-repeat;
 }
 
 .custom-order-copy {
