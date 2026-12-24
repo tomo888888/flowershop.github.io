@@ -1027,3 +1027,53 @@ a {
     gap: 12px 32px;
   }
 }
+/* ==========================================================================
+   動き（js/main.js と組み合わせて使う）
+   ========================================================================== */
+/* スクロールで画面に入ったときのふわっと表示。
+   html に js クラスがあるとき（各ページの head で付ける）だけ、最初に隠しておく。
+   対象の一覧は js/main.js の targets と同じにすること */
+.js :is(
+  .gallery-item, .news-card, .product-intro, .product-card,
+  .order-section h1, .lesson-section h1, .access-section h1, .product-section h1,
+  .product-section h2, .order-form, .lesson-form,
+  .access-info, .access-shop-image, .access-map
+) {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.js .is-visible.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 最初から画面内にあるものは、動かさずに表示する */
+.js .no-anim.no-anim {
+  transition: none;
+}
+
+/* 写真にマウスを乗せたとき、ゆっくり拡大する */
+.gallery-item img,
+.product-image-wrap img {
+  transition: transform 0.6s ease;
+}
+
+.product-image-wrap {
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.gallery-item:hover img,
+.product-card:hover .product-image-wrap img {
+  transform: scale(1.05);
+}
+
+/* 動きを減らす設定の人には動かさない（js クラスも外される） */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item img,
+  .product-image-wrap img {
+    transition: none;
+  }
+}
