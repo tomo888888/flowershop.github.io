@@ -314,6 +314,10 @@ a {
 
 .product-image-wrap {
   width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  /* 写真の周りのやわらかい光彩（拡大時にはみ出さないよう box-shadow で表現） */
+  box-shadow: 0 4px 28px rgba(240, 150, 90, 0.38);
 }
 
 .product-image-wrap img {
@@ -1083,13 +1087,6 @@ a {
 .gallery-item img,
 .product-image-wrap img {
   transition: transform 0.6s ease;
-}
-
-.product-image-wrap {
-  overflow: hidden;
-  border-radius: 2px;
-  /* 写真の周りのやわらかい光彩（拡大時にはみ出さないよう box-shadow で表現） */
-  box-shadow: 0 4px 28px rgba(240, 150, 90, 0.38);
 }
 
 .gallery-item:hover img,
