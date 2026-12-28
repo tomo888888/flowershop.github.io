@@ -29,5 +29,4 @@ jobs:
             **/.vscode*/**
             **/includes/**
             **/tools/**
-            **/images-original/**
             README.md

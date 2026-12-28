@@ -2,7 +2,7 @@
 // 流れ：入力 → 「送信」ボタン → 入力内容の確認画面 → 「送信する」→ 完了画面
 // 入力チェック（必須項目・メール形式）はブラウザ標準の機能（required / type="email"）を使う。
 (function () {
-  var forms = document.querySelectorAll('.order-form, .lesson-form');
+  var forms = document.querySelectorAll('.site-form');
 
   function el(tag, className, text) {
     var e = document.createElement(tag);
@@ -68,7 +68,6 @@
 
     form.textContent = '';
     form.classList.remove('is-confirming');
-    form.classList.add('is-done');
     form.appendChild(box);
     scrollToForm(form);
   }

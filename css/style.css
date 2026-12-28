@@ -79,8 +79,6 @@ a {
    ========================================================================== */
 .hero-section {
   position: relative;
-  padding: 0;
-  display: block;
 }
 
 /* トップ以外のページのヘッダー。header-1.jpg はトップ画像の木目部分を切り出した画像。
@@ -160,9 +158,7 @@ a {
   top: 50%;
   right: 10%;
   transform: translateY(-50%);
-  display: block;
   max-width: min(480px, calc(100% - 64px));
-  width: auto;
   z-index: 2;
   text-align: right;
 }
@@ -325,7 +321,6 @@ a {
   display: block;
   object-fit: cover;
   aspect-ratio: 1 / 1;
-  border-radius: 2px;
 }
 
 .product-card.portrait img {
@@ -466,12 +461,9 @@ a {
 /* ==========================================================================
    フォーム（注文・カスタム注文・教室で共通）
    ========================================================================== */
-.order-form,
-.lesson-form {
+.site-form {
   --field-border: #d4cbbb;
-  --focus-color: var(--accent);
-  --button-color: var(--accent);
-  width: min(720px, 100%);
+  width: min(640px, 100%);
   margin: 0 auto;
   padding: 32px 36px 40px;
   border: 1px solid var(--line);
@@ -488,13 +480,11 @@ a {
   background: var(--cream);
 }
 
-.product-order-form,
-.lesson-form {
-  width: min(640px, 100%);
+.custom-order-form {
+  width: min(720px, 100%);
 }
 
-.order-form h2,
-.lesson-form h2 {
+.site-form h2 {
   margin: 0 0 12px;
   font-size: 20px;
   font-weight: 500;
@@ -503,10 +493,8 @@ a {
   text-align: center;
 }
 
-.order-form label,
-.order-form legend,
-.lesson-form label,
-.lesson-form legend {
+.site-form label,
+.site-form legend {
   display: block;
   margin: 20px 0 6px;
   padding: 0;
@@ -515,25 +503,20 @@ a {
   line-height: 1.5;
 }
 
-.order-form fieldset,
-.lesson-form fieldset {
+.site-form fieldset {
   margin: 20px 0 0;
   padding: 0;
   border: 0;
 }
 
-.order-form legend,
-.lesson-form legend {
+.site-form legend {
   margin-top: 0;
 }
 
-.order-form input[type="text"],
-.order-form input[type="tel"],
-.order-form input[type="email"],
-.order-form textarea,
-.lesson-form input[type="text"],
-.lesson-form input[type="tel"],
-.lesson-form input[type="email"] {
+.site-form input[type="text"],
+.site-form input[type="tel"],
+.site-form input[type="email"],
+.site-form textarea {
   display: block;
   width: 100%;
   padding: 4px 12px;
@@ -545,25 +528,21 @@ a {
   line-height: 1.4;
 }
 
-.order-form input[type="text"],
-.order-form input[type="tel"],
-.order-form input[type="email"],
-.lesson-form input[type="text"],
-.lesson-form input[type="tel"],
-.lesson-form input[type="email"] {
+.site-form input[type="text"],
+.site-form input[type="tel"],
+.site-form input[type="email"] {
   height: 46px;
 }
 
-.order-form textarea {
+.site-form textarea {
   min-height: 150px;
   padding-top: 10px;
   resize: vertical;
 }
 
-.order-form input:focus,
-.order-form textarea:focus,
-.lesson-form input:focus {
-  outline: 2px solid var(--focus-color);
+.site-form input:focus,
+.site-form textarea:focus {
+  outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 
@@ -615,26 +594,12 @@ a {
   text-align: center;
 }
 
-.order-submit,
-.lesson-submit {
+.form-actions .btn-primary {
   min-width: 180px;
   padding: 14px 40px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--button-color);
-  color: white;
-  font: inherit;
   font-size: 15px;
   letter-spacing: 0.2em;
   line-height: 1.2;
-  cursor: pointer;
-  transition: transform 0.15s ease, filter 0.15s ease;
-}
-
-.order-submit:hover,
-.lesson-submit:hover {
-  transform: translateY(-1px);
-  filter: brightness(0.92);
 }
 
 /* ==========================================================================
@@ -787,8 +752,6 @@ a {
   grid-template-columns: 1fr 1fr 1.8fr;
   gap: 32px;
   align-items: center;
-  width: 100%;
-  margin: 0;
 }
 
 .footer-brand h2 {
@@ -841,222 +804,6 @@ a {
 }
 
 /* ==========================================================================
-   タブレット（960px以下）
-   基本の指定よりあとに置く必要があるため、ファイルの末尾にまとめる
-   ========================================================================== */
-@media (max-width: 960px) {
-  .site-nav {
-    gap: 14px 32px;
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .order-visual {
-    padding: 36px 24px 44px;
-  }
-
-  .custom-order-visual {
-    padding: 40px 24px 56px;
-  }
-
-  .access-map {
-    height: 320px;
-  }
-
-  .flower-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: -40px;
-  }
-
-  .site-footer {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-links {
-    justify-content: start;
-  }
-}
-
-/* 2列のときは、5枚目の画像を横いっぱいに表示 */
-@media (min-width: 641px) and (max-width: 960px) {
-  .gallery-item:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .gallery-item:last-child img {
-    height: auto;
-    aspect-ratio: 2 / 1;
-  }
-}
-
-/* ==========================================================================
-   スマホ（640px以下）
-   ========================================================================== */
-@media (max-width: 640px) {
-  .product-grid {
-    grid-template-columns: 1fr;
-    gap: 44px;
-  }
-
-  .hero-section.order-header {
-    min-height: 120px;
-  }
-
-  .site-header {
-    align-items: flex-start;
-    gap: 10px;
-    top: 16px;
-  }
-
-  .site-title {
-    font-size: 28px;
-  }
-
-  .site-nav {
-    gap: 8px 12px;
-  }
-
-  .site-nav a {
-    font-size: 14px;
-    letter-spacing: 0.06em;
-  }
-
-  /* メニューが写真の白い部分に重なるため、メニューの高さまでだけ少し濃くする */
-  .hero-overlay {
-    background: linear-gradient(180deg, rgba(0,0,0,0.42) 0, rgba(0,0,0,0.32) 90px, rgba(0,0,0,0) 150px);
-  }
-
-  .hero-copy {
-    top: auto;
-    right: 16px;
-    bottom: 16px;
-    margin: 0;
-    padding: 0;
-    transform: none;
-  }
-
-  /* サイト名と重複するため、スマホでは非表示 */
-  .hero-copy h1 {
-    display: none;
-  }
-
-  .hero-copy p {
-    padding: 4px 12px;
-    font-size: 15px;
-  }
-
-  .flower-gallery {
-    grid-template-columns: 1fr;
-    margin-top: 24px;
-  }
-
-  .news-card {
-    padding: 28px 22px;
-  }
-
-  .news-card li {
-    font-size: 15px;
-  }
-
-  .order-section,
-  .lesson-section,
-  .access-section {
-    width: min(100% - 32px, 980px);
-    padding-top: 40px;
-  }
-
-  .order-section h1,
-  .lesson-section h1,
-  .access-section h1,
-  .product-section h1 {
-    margin-bottom: 40px;
-  }
-
-  .product-section {
-    padding-top: 40px;
-  }
-
-  .order-visual {
-    min-height: auto;
-    padding: 24px 12px 32px;
-  }
-
-  .custom-order-visual {
-    padding: 28px 12px 36px;
-  }
-
-  .custom-order-copy {
-    margin-bottom: 28px;
-  }
-
-  .custom-order-copy h2 {
-    font-size: 19px;
-  }
-
-  .custom-order-copy p,
-  .lesson-intro,
-  .lesson-feature,
-  .access-info,
-  .product-intro {
-    font-size: 15px;
-  }
-
-  .lesson-intro p {
-    margin-bottom: 24px;
-  }
-
-  .lesson-intro dl {
-    margin-bottom: 36px;
-  }
-
-  .lesson-image-wrap {
-    margin-bottom: 48px;
-  }
-
-  .order-form,
-  .lesson-form {
-    padding: 24px 18px 32px;
-    border-radius: 12px;
-  }
-
-  .order-form h2,
-  .lesson-form h2 {
-    font-size: 18px;
-  }
-
-  .checkbox-list {
-    grid-template-columns: repeat(2, max-content);
-    gap: 8px 18px;
-  }
-
-  .order-form textarea {
-    min-height: 120px;
-  }
-
-  .access-shop-image img {
-    aspect-ratio: 4 / 3;
-  }
-
-  .access-map {
-    height: 260px;
-  }
-
-  .access-info {
-    padding: 24px 22px;
-    border-radius: 10px;
-  }
-
-  .site-footer {
-    padding: 40px 24px 32px;
-  }
-
-  .footer-links {
-    gap: 12px 32px;
-  }
-}
-/* ==========================================================================
    動き（js/main.js と組み合わせて使う）
    ========================================================================== */
 /* スクロールで画面に入ったときのふわっと表示。
@@ -1065,7 +812,7 @@ a {
 .js :is(
   .gallery-item, .news-card, .product-intro, .product-card,
   .order-section h1, .lesson-section h1, .access-section h1, .product-section h1,
-  .product-section h2, .order-form, .lesson-form,
+  .product-section h2, .site-form,
   .access-info, .access-shop-image, .access-map
 ) {
   opacity: 0;
@@ -1194,13 +941,6 @@ a {
   background-color: var(--cream);
 }
 
-@media (max-width: 640px) {
-  .confirm-actions {
-    flex-direction: column-reverse;
-    align-items: stretch;
-  }
-}
-
 /* 用途で「その他」を選んだときの内容入力欄（js/form-demo.js） */
 .other-detail[hidden] {
   display: none;
@@ -1208,4 +948,222 @@ a {
 
 .other-detail {
   margin-top: 16px;
+}
+
+/* ==========================================================================
+   タブレット（960px以下）
+   基本の指定よりあとに置く必要があるため、画面幅ごとの指定はファイルの末尾にまとめる
+   ========================================================================== */
+@media (max-width: 960px) {
+  .site-nav {
+    gap: 14px 32px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-visual {
+    padding: 36px 24px 44px;
+  }
+
+  .custom-order-visual {
+    padding: 40px 24px 56px;
+  }
+
+  .access-map {
+    height: 320px;
+  }
+
+  .flower-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: -40px;
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-links {
+    justify-content: start;
+  }
+}
+
+/* 2列のときは、5枚目の画像を横いっぱいに表示 */
+@media (min-width: 641px) and (max-width: 960px) {
+  .gallery-item:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .gallery-item:last-child img {
+    height: auto;
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* ==========================================================================
+   スマホ（640px以下）
+   ========================================================================== */
+@media (max-width: 640px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .hero-section.order-header {
+    min-height: 120px;
+  }
+
+  .site-header {
+    align-items: flex-start;
+    gap: 10px;
+    top: 16px;
+  }
+
+  .site-title {
+    font-size: 28px;
+  }
+
+  .site-nav {
+    gap: 8px 12px;
+  }
+
+  .site-nav a {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+  }
+
+  /* メニューが写真の白い部分に重なるため、メニューの高さまでだけ少し濃くする */
+  .hero-overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.42) 0, rgba(0,0,0,0.32) 90px, rgba(0,0,0,0) 150px);
+  }
+
+  .hero-copy {
+    top: auto;
+    right: 16px;
+    bottom: 16px;
+    transform: none;
+  }
+
+  /* サイト名と重複するため、スマホでは非表示 */
+  .hero-copy h1 {
+    display: none;
+  }
+
+  .hero-copy p {
+    padding: 4px 12px;
+    font-size: 15px;
+  }
+
+  .flower-gallery {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+
+  .news-card {
+    padding: 28px 22px;
+  }
+
+  .news-card li {
+    font-size: 15px;
+  }
+
+  .order-section,
+  .lesson-section,
+  .access-section {
+    width: min(100% - 32px, 980px);
+    padding-top: 40px;
+  }
+
+  .order-section h1,
+  .lesson-section h1,
+  .access-section h1,
+  .product-section h1 {
+    margin-bottom: 40px;
+  }
+
+  .product-section {
+    padding-top: 40px;
+  }
+
+  .order-visual {
+    min-height: auto;
+    padding: 24px 12px 32px;
+  }
+
+  .custom-order-visual {
+    padding: 28px 12px 36px;
+  }
+
+  .custom-order-copy {
+    margin-bottom: 28px;
+  }
+
+  .custom-order-copy h2 {
+    font-size: 19px;
+  }
+
+  .custom-order-copy p,
+  .lesson-intro,
+  .lesson-feature,
+  .access-info,
+  .product-intro {
+    font-size: 15px;
+  }
+
+  .lesson-intro p {
+    margin-bottom: 24px;
+  }
+
+  .lesson-intro dl {
+    margin-bottom: 36px;
+  }
+
+  .lesson-image-wrap {
+    margin-bottom: 48px;
+  }
+
+  .site-form {
+    padding: 24px 18px 32px;
+    border-radius: 12px;
+  }
+
+  .site-form h2 {
+    font-size: 18px;
+  }
+
+  .checkbox-list {
+    grid-template-columns: repeat(2, max-content);
+    gap: 8px 18px;
+  }
+
+  .confirm-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .site-form textarea {
+    min-height: 120px;
+  }
+
+  .access-shop-image img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .access-map {
+    height: 260px;
+  }
+
+  .access-info {
+    padding: 24px 22px;
+    border-radius: 10px;
+  }
+
+  .site-footer {
+    padding: 40px 24px 32px;
+  }
+
+  .footer-links {
+    gap: 12px 32px;
+  }
 }

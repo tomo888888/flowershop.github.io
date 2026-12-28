@@ -12,7 +12,7 @@
   var targets = document.querySelectorAll(
     '.gallery-item, .news-card, .product-intro, .product-card, ' +
     '.order-section h1, .lesson-section h1, .access-section h1, .product-section h1, ' +
-    '.product-section h2, .order-form, .lesson-form, ' +
+    '.product-section h2, .site-form, ' +
     '.access-info, .access-shop-image, .access-map'
   );
   var vh = window.innerHeight;
