@@ -217,7 +217,7 @@ a {
   display: flex;
   gap: var(--gallery-gap);
   width: max-content;
-  animation: gallery-flow 50s linear infinite;
+  animation: gallery-flow 120s linear infinite;
 }
 
 .flower-gallery:hover .gallery-track {
