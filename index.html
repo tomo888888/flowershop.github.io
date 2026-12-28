@@ -33,11 +33,19 @@
 
   <main>
     <section class="flower-gallery">
-      <div class="gallery-item"><img loading="lazy" src="images/top_flower1.jpg" width="1024" height="1024" alt="花の画像1"></div>
-      <div class="gallery-item"><img loading="lazy" src="images/top_flower2.jpg" width="1024" height="1024" alt="花の画像2"></div>
-      <div class="gallery-item"><img loading="lazy" src="images/top_flower3.jpg" width="1024" height="1024" alt="花の画像3"></div>
-      <div class="gallery-item"><img loading="lazy" src="images/top_flower4.jpg" width="1024" height="1024" alt="花の画像4"></div>
-      <div class="gallery-item"><img loading="lazy" src="images/top_flower5.jpg" width="1024" height="1024" alt="花の画像5"></div>
+      <div class="gallery-track">
+        <div class="gallery-item"><img loading="lazy" src="images/top_flower1.jpg" width="1024" height="1024" alt="花の画像1"></div>
+        <div class="gallery-item"><img loading="lazy" src="images/top_flower2.jpg" width="1024" height="1024" alt="花の画像2"></div>
+        <div class="gallery-item"><img loading="lazy" src="images/top_flower3.jpg" width="1024" height="1024" alt="花の画像3"></div>
+        <div class="gallery-item"><img loading="lazy" src="images/top_flower4.jpg" width="1024" height="1024" alt="花の画像4"></div>
+        <div class="gallery-item"><img loading="lazy" src="images/top_flower5.jpg" width="1024" height="1024" alt="花の画像5"></div>
+        <!-- 画面が狭いときの流れる表示で、切れ目なくつなぐための繰り返し（広い画面では非表示） -->
+        <div class="gallery-item gallery-dup" aria-hidden="true"><img loading="lazy" src="images/top_flower1.jpg" width="1024" height="1024" alt=""></div>
+        <div class="gallery-item gallery-dup" aria-hidden="true"><img loading="lazy" src="images/top_flower2.jpg" width="1024" height="1024" alt=""></div>
+        <div class="gallery-item gallery-dup" aria-hidden="true"><img loading="lazy" src="images/top_flower3.jpg" width="1024" height="1024" alt=""></div>
+        <div class="gallery-item gallery-dup" aria-hidden="true"><img loading="lazy" src="images/top_flower4.jpg" width="1024" height="1024" alt=""></div>
+        <div class="gallery-item gallery-dup" aria-hidden="true"><img loading="lazy" src="images/top_flower5.jpg" width="1024" height="1024" alt=""></div>
+      </div>
     </section>
 
     <section class="news-section" id="news">

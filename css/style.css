@@ -200,19 +200,41 @@ a {
 /* ==========================================================================
    トップページ
    ========================================================================== */
+/* 5枚の写真を横に流し続ける（マウスを乗せると止まる）。
+   1周ぶんの幅が画面より狭いと途切れるため、写真の幅は画面幅の20%以上にしている */
 .flower-gallery {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0;
+  --gallery-w: max(240px, 20vw);
+  --gallery-gap: 10px;
   width: 100vw;
   max-width: 100vw;
   margin: 64px 0 40px;
+  overflow: hidden;
   position: relative;
   z-index: 2;
 }
 
+.gallery-track {
+  display: flex;
+  gap: var(--gallery-gap);
+  width: max-content;
+  animation: gallery-flow 50s linear infinite;
+}
+
+.flower-gallery:hover .gallery-track {
+  animation-play-state: paused;
+}
+
+/* 続きにつなぐための繰り返しの5枚も、同じ大きさで並べる */
 .gallery-item {
+  flex: 0 0 var(--gallery-w);
+  aspect-ratio: 4 / 3;
   overflow: hidden;
+}
+
+@keyframes gallery-flow {
+  to {
+    transform: translateX(calc(-5 * (var(--gallery-w) + var(--gallery-gap))));
+  }
 }
 
 .gallery-item img {
@@ -815,7 +837,7 @@ a {
    html に js クラスがあるとき（各ページの head で付ける）だけ、最初に隠しておく。
    対象の一覧は js/main.js の targets と同じにすること */
 .js :is(
-  .gallery-item, .news-card, .product-intro, .product-card,
+  .news-card, .product-intro, .product-card,
   .order-section h1, .lesson-section h1, .access-section h1, .product-section h1,
   .product-section h2, .site-form,
   .access-info, .access-shop-image, .access-map
@@ -848,6 +870,19 @@ a {
 
 /* 動きを減らす設定の人には動かさない（js クラスも外される） */
 @media (prefers-reduced-motion: reduce) {
+  /* 流さず、指やマウスで横に動かして見られるようにする */
+  .flower-gallery {
+    overflow-x: auto;
+  }
+
+  .gallery-track {
+    animation: none;
+  }
+
+  .gallery-dup {
+    display: none;
+  }
+
   .gallery-item img,
   .product-image-wrap img {
     transition: none;
@@ -981,7 +1016,6 @@ a {
   }
 
   .flower-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: 24px;
   }
 
@@ -991,18 +1025,6 @@ a {
 
   .footer-links {
     justify-content: start;
-  }
-}
-
-/* 2列のときは、5枚目の画像を横いっぱいに表示 */
-@media (min-width: 641px) and (max-width: 960px) {
-  .gallery-item:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .gallery-item:last-child img {
-    height: auto;
-    aspect-ratio: 2 / 1;
   }
 }
 
@@ -1066,8 +1088,7 @@ a {
   }
 
   .flower-gallery {
-    grid-template-columns: 1fr;
-    margin-top: 24px;
+    --gallery-w: 180px;
   }
 
   .news-card {
