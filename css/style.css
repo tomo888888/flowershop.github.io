@@ -780,8 +780,9 @@ a {
   background: #f3ede2;
   padding: 56px 48px 44px;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 28px;
+  grid-template-columns: 1fr 1fr 1.8fr;
+  gap: 32px;
+  align-items: center;
   width: 100%;
   margin: 0;
 }
@@ -829,6 +830,12 @@ a {
   border-radius: 8px;
 }
 
+.footer-map iframe {
+  display: block;
+  width: 100%;
+  height: 240px;
+}
+
 /* ==========================================================================
    タブレット（960px以下）
    基本の指定よりあとに置く必要があるため、ファイルの末尾にまとめる
@@ -861,6 +868,10 @@ a {
 
   .site-footer {
     grid-template-columns: 1fr;
+  }
+
+  .footer-links {
+    justify-content: start;
   }
 }
 
