@@ -48,8 +48,17 @@ a {
   text-decoration: none;
 }
 
+/* 画面には出さず、読み上げ・検索用にだけ残す */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .site-title,
-.hero-copy h1,
 .order-section h1,
 .lesson-section h1,
 .access-section h1,
@@ -98,6 +107,10 @@ a {
   display: block;
   width: 100%;
   height: auto;
+  /* 画面の高さを超えて大きくなりすぎないよう、上下を切り取る。花が見えるよう、切り取りは天井（木目）側を少なめにする */
+  max-height: min(100vh, 1000px);
+  object-fit: cover;
+  object-position: center 14%;
 }
 
 .hero-overlay {
@@ -153,42 +166,35 @@ a {
   border-color: white;
 }
 
-/* トップページのキャッチコピー */
+/* トップページのキャッチコピー（縦書き）。細い線を上から垂らして、読む方向を示す。
+   文字の大きさは、写真の高さに収まるように決める（写真の高さは .hero-image の max-height と同じ計算） */
 .hero-copy {
   position: absolute;
-  top: 50%;
-  right: 10%;
-  transform: translateY(-50%);
-  max-width: min(480px, calc(100% - 64px));
+  top: 0;
+  left: 80%; /* 写真の白い縦フレームの右側に、文字の左端を合わせる */
   z-index: 2;
-  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--heading-color);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 26px rgba(255, 255, 255, 0.7);
 }
 
-.hero-copy h1,
-.hero-copy p {
-  display: inline-block;
-  padding: 6px 16px;
-  background: rgba(255, 250, 240, 0.8);
-  border-radius: 4px;
-}
-
-.hero-copy h1 {
-  margin: 0 0 12px;
-  font-size: 40px;
-  white-space: nowrap;
-  max-width: calc(100vw - 112px);
-  overflow: hidden;
-  text-overflow: ellipsis;
+.hero-bar {
+  width: 1px;
+  height: 56px;
+  margin-bottom: 16px;
+  background: rgba(46, 38, 32, 0.7);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
 }
 
 .hero-copy p {
   margin: 0;
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--heading-color);
-  text-align: left;
-  letter-spacing: 0.14em;
-  max-width: calc(100vw - 112px);
+  writing-mode: vertical-rl;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(22px, calc((min(100vh, 1000px, 82.9vw) - 112px) / 15), 44px);
+  letter-spacing: 0.35em;
 }
 
 /* ==========================================================================
@@ -976,7 +982,7 @@ a {
 
   .flower-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: -40px;
+    margin-top: 24px;
   }
 
   .site-footer {
@@ -1037,21 +1043,26 @@ a {
     background: linear-gradient(180deg, rgba(0,0,0,0.42) 0, rgba(0,0,0,0.32) 90px, rgba(0,0,0,0) 150px);
   }
 
+  /* スマホでは縦書きが収まらないため、横書きにして右下に置く */
   .hero-copy {
     top: auto;
+    left: auto;
     right: 16px;
     bottom: 16px;
-    transform: none;
+    text-shadow: none;
   }
 
-  /* サイト名と重複するため、スマホでは非表示 */
-  .hero-copy h1 {
+  .hero-bar {
     display: none;
   }
 
   .hero-copy p {
+    writing-mode: horizontal-tb;
     padding: 4px 12px;
+    background: rgba(255, 250, 240, 0.8);
+    border-radius: 4px;
     font-size: 15px;
+    letter-spacing: 0.14em;
   }
 
   .flower-gallery {
