@@ -22,7 +22,7 @@
 
     // 注文フォームの「商品名・金額」
     form.querySelectorAll('.order-product-summary p').forEach(function (p) {
-      var m = p.textContent.replace(/\s+/g, '').split(':');
+      var m = p.textContent.replace(/\s+/g, '').split(/[:：]/);
       if (m.length >= 2) rows.push([m[0], m.slice(1).join(':')]);
     });
 
@@ -30,11 +30,15 @@
       'input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), textarea, fieldset'
     );
     fields.forEach(function (f) {
+      if (f.name === 'purpose-other') return; // 「その他」の内容は用途の行にまとめて表示する
       if (f.tagName === 'FIELDSET') {
         var legend = f.querySelector('legend');
         var chosen = [];
         f.querySelectorAll('input:checked').forEach(function (c) {
-          chosen.push(c.parentNode.textContent.replace(/\s+/g, ' ').trim());
+          var text = c.parentNode.textContent.replace(/\s+/g, ' ').trim();
+          var detail = form.querySelector('input[name="purpose-other"]');
+          if (c.value === 'other' && detail && detail.value.trim()) text += '（' + detail.value.trim() + '）';
+          chosen.push(text);
         });
         rows.push([
           legend ? legend.textContent.trim() : '',
@@ -109,7 +113,23 @@
     scrollToForm(form);
   }
 
+  // 用途で「その他」を選んだときだけ、内容の入力欄を表示して必須にする
+  function setupOther(form) {
+    var other = form.querySelector('input[name="purpose"][value="other"]');
+    var box = form.querySelector('.other-detail');
+    if (!other || !box) return;
+    var input = box.querySelector('input');
+
+    function sync() {
+      box.hidden = !other.checked;
+      input.required = other.checked;
+    }
+    other.addEventListener('change', sync);
+    sync();
+  }
+
   forms.forEach(function (form) {
+    setupOther(form);
     form.addEventListener('submit', function (e) {
       e.preventDefault(); // 実際の送信（ページ移動）はしない
       showConfirm(form, form.classList.contains('lesson-form'));

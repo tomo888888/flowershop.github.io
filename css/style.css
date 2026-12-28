@@ -592,7 +592,7 @@ a {
 }
 
 .checkbox-list {
-  grid-template-columns: repeat(3, max-content);
+  grid-template-columns: repeat(4, max-content);
   gap: 8px 28px;
   width: 100%;
   align-items: center;
@@ -1177,4 +1177,13 @@ a {
     flex-direction: column-reverse;
     align-items: stretch;
   }
+}
+
+/* 用途で「その他」を選んだときの内容入力欄（js/form-demo.js） */
+.other-detail[hidden] {
+  display: none;
+}
+
+.other-detail {
+  margin-top: 16px;
 }
