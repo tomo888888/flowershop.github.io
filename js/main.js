@@ -10,7 +10,7 @@
   }
 
   var targets = document.querySelectorAll(
-    '.news-card, .product-intro, .product-card, ' +
+    '.news-section, .product-intro, .product-card, ' +
     '.order-section h1, .lesson-section h1, .access-section h1, .product-section h1, ' +
     '.product-section h2, .site-form, ' +
     '.access-info, .access-shop-image, .access-map'

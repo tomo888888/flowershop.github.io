@@ -240,46 +240,68 @@ a {
   object-fit: cover;
 }
 
+/* News：枠を使わず、左に見出し・右にお知らせの一覧を置く。日付は本文と分けて薄い色の欧文フォントにする */
 .news-section {
-  width: min(840px, calc(100% - 48px));
+  width: min(960px, calc(100% - 48px));
   margin: 0 auto 80px;
-  padding: 40px 0;
+  padding: 56px 0;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
-.news-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 40px 48px;
-}
-
-.news-card h2 {
-  margin: 0 auto 16px;
+.news-section h2 {
+  margin: 0;
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: 40px;
   font-weight: 400;
-  letter-spacing: 0.2em;
-  text-align: center;
+  line-height: 1.1;
+  letter-spacing: 0.12em;
   color: var(--heading-color);
-  display: table;
 }
 
-.news-card ul {
+.news-section h2 small {
+  display: block;
+  margin-top: 12px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: var(--text-light);
+}
+
+.news-section ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.news-card li {
-  padding: 18px 0;
+.news-section li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 20px 0;
   font-size: 16px;
   border-bottom: 1px solid var(--line);
 }
 
-.news-card li:last-child {
+.news-section li:first-child {
+  padding-top: 0;
+}
+
+.news-section li:last-child {
+  padding-bottom: 0;
   border-bottom: none;
 }
 
+.news-section time {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: var(--text-light);
+}
 /* ==========================================================================
    商品紹介
    ========================================================================== */
@@ -833,7 +855,7 @@ a {
    html に js クラスがあるとき（各ページの head で付ける）だけ、最初に隠しておく。
    対象の一覧は js/main.js の targets と同じにすること */
 .js :is(
-  .news-card, .product-intro, .product-card,
+  .news-section, .product-intro, .product-card,
   .order-section h1, .lesson-section h1, .access-section h1, .product-section h1,
   .product-section h2, .site-form,
   .access-info, .access-shop-image, .access-map
@@ -1084,11 +1106,19 @@ a {
     --gallery-w: 180px;
   }
 
-  .news-card {
-    padding: 28px 22px;
+  .news-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 40px 0;
   }
 
-  .news-card li {
+  .news-section h2 {
+    font-size: 32px;
+  }
+
+  .news-section li {
+    grid-template-columns: 1fr;
+    gap: 4px;
     font-size: 15px;
   }
 
