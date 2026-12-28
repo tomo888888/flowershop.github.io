@@ -790,38 +790,43 @@ a {
 /* ==========================================================================
    フッター
    ========================================================================== */
+/* 店名・住所・メニューを中央にそろえ、下に横長の地図を置く */
 .site-footer {
   background: #f3ede2;
-  padding: 56px 48px 44px;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.8fr;
-  gap: 32px;
-  align-items: center;
 }
 
-.footer-brand h2 {
-  margin: 0 0 8px;
+.footer-main {
+  padding: 56px 24px 40px;
+  text-align: center;
+}
+
+.footer-main h2 {
+  margin: 0 0 12px;
   font-family: var(--font-heading);
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 400;
   letter-spacing: 0.12em;
   color: var(--heading-color);
 }
 
-.footer-brand p {
+.footer-info {
   margin: 0;
   color: var(--text-light);
   font-size: 14px;
   letter-spacing: 0.06em;
+  line-height: 1.9;
+}
+
+.footer-info span {
+  margin: 0 0.8em;
 }
 
 .footer-links {
-  display: grid;
-  grid-template-columns: repeat(2, max-content);
-  gap: 16px 56px;
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
-  align-content: center;
+  gap: 12px 36px;
+  margin: 28px 0 32px;
 }
 
 .footer-links a {
@@ -835,9 +840,8 @@ a {
 }
 
 .footer-map {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  max-width: 960px;
+  margin: 0 auto;
   overflow: hidden;
   border-radius: 8px;
 }
@@ -845,9 +849,18 @@ a {
 .footer-map iframe {
   display: block;
   width: 100%;
-  height: 240px;
+  height: 200px;
 }
 
+.copyright {
+  margin: 0;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--text-light);
+}
 /* ==========================================================================
    動き（js/main.js と組み合わせて使う）
    ========================================================================== */
@@ -1034,13 +1047,6 @@ a {
     margin-top: 24px;
   }
 
-  .site-footer {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-links {
-    justify-content: start;
-  }
 }
 
 /* ==========================================================================
@@ -1213,11 +1219,11 @@ a {
     border-radius: 10px;
   }
 
-  .site-footer {
+  .footer-main {
     padding: 40px 24px 32px;
   }
 
   .footer-links {
-    gap: 12px 32px;
+    gap: 12px 28px;
   }
 }
