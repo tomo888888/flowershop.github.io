@@ -719,11 +719,25 @@ a {
   border-radius: 4px;
 }
 
+.photo-credit {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  text-align: right;
+  color: #8a8a8a;
+}
+
+.photo-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .access-shop-image img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 2 / 1;
   object-fit: cover;
+  object-position: center 65%;
 }
 
 .access-map {
