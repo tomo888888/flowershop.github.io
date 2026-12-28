@@ -200,7 +200,7 @@ a {
 /* ==========================================================================
    トップページ
    ========================================================================== */
-/* 5枚の写真を横に流し続ける（マウスを乗せると止まる）。
+/* 5枚の写真を横に流し続ける（マウスを乗せても動きは変わらない）。
    1周ぶんの幅が画面より狭いと途切れるため、写真の幅は画面幅の20%以上にしている */
 .flower-gallery {
   --gallery-w: max(240px, 20vw);
@@ -218,10 +218,6 @@ a {
   gap: var(--gallery-gap);
   width: max-content;
   animation: gallery-flow 120s linear infinite;
-}
-
-.flower-gallery:hover .gallery-track {
-  animation-play-state: paused;
 }
 
 /* 続きにつなぐための繰り返しの5枚も、同じ大きさで並べる */
@@ -858,12 +854,10 @@ a {
 }
 
 /* 写真にマウスを乗せたとき、ゆっくり拡大する */
-.gallery-item img,
 .product-image-wrap img {
   transition: transform 0.6s ease;
 }
 
-.gallery-item:hover img,
 .product-card:hover .product-image-wrap img {
   transform: scale(1.05);
 }
@@ -883,7 +877,6 @@ a {
     display: none;
   }
 
-  .gallery-item img,
   .product-image-wrap img {
     transition: none;
   }
