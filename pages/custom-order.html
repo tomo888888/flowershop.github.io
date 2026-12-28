@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="../js/main.js" defer></script>
+  <script src="../js/form-demo.js" defer></script>
 </head>
 <body>
   <!-- header:start -->
@@ -46,13 +47,13 @@
           <h2>注文フォーム</h2>
 
           <label for="custom-name">お名前</label>
-          <input type="text" id="custom-name" name="name">
+          <input type="text" id="custom-name" name="name" required>
 
           <label for="custom-tel">電話番号</label>
-          <input type="tel" id="custom-tel" name="tel">
+          <input type="tel" id="custom-tel" name="tel" required>
 
           <label for="custom-email">メールアドレス</label>
-          <input type="email" id="custom-email" name="email">
+          <input type="email" id="custom-email" name="email" required>
 
           <fieldset>
             <legend>用途</legend>
@@ -75,6 +76,7 @@
           <label for="custom-request">ご要望</label>
           <textarea id="custom-request" name="request"></textarea>
 
+          <p class="form-demo-note">※ デモ用のフォームです。入力内容は送信されません。</p>
           <div class="form-actions">
             <button type="submit" class="order-submit">注文</button>
           </div>

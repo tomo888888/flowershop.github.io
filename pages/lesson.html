@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../css/style.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="../js/main.js" defer></script>
+  <script src="../js/form-demo.js" defer></script>
 </head>
 <body>
   <!-- header:start -->
@@ -70,18 +71,18 @@
         <h2>お申込みフォーム</h2>
 
         <label for="lesson-name">お名前</label>
-        <input type="text" id="lesson-name" name="name">
+        <input type="text" id="lesson-name" name="name" required>
 
         <label for="lesson-tel">電話番号</label>
-        <input type="tel" id="lesson-tel" name="tel">
+        <input type="tel" id="lesson-tel" name="tel" required>
 
         <label for="lesson-email">メールアドレス</label>
-        <input type="email" id="lesson-email" name="email">
+        <input type="email" id="lesson-email" name="email" required>
 
         <fieldset>
           <legend>日程</legend>
           <div class="lesson-date-list">
-            <label><input type="radio" name="lesson-date" value="monday-1"> 〇月〇日（月曜日）　14時～15時</label>
+            <label><input type="radio" name="lesson-date" value="monday-1" required> 〇月〇日（月曜日）　14時～15時</label>
             <label><input type="radio" name="lesson-date" value="wednesday-1"> 〇月〇日（水曜日）　14時～15時</label>
             <label><input type="radio" name="lesson-date" value="friday-1"> 〇月〇日（金曜日）　14時～15時</label>
             <label><input type="radio" name="lesson-date" value="monday-2"> 〇月〇日（月曜日）　14時～15時</label>
@@ -90,6 +91,7 @@
           </div>
         </fieldset>
 
+        <p class="form-demo-note">※ デモ用のフォームです。入力内容は送信されません。</p>
         <div class="form-actions">
           <button type="submit" class="lesson-submit">お申込み</button>
         </div>

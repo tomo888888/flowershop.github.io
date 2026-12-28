@@ -1079,3 +1079,102 @@ a {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   フォームのデモ送信（js/form-demo.js）
+   ========================================================================== */
+.form-demo-note {
+  margin: 24px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-light);
+  text-align: center;
+}
+
+.form-thanks {
+  padding: 24px 0 8px;
+  text-align: center;
+}
+
+.form-thanks h2 {
+  margin-bottom: 20px;
+}
+
+.form-thanks p {
+  margin: 0 0 12px;
+  line-height: 1.8;
+}
+
+.form-thanks .form-demo-note {
+  margin: 24px 0 28px;
+}
+
+/* 入力内容の確認画面（js/form-demo.js）。確認中は入力欄を隠す（入力内容は残る） */
+.is-confirming > *:not(.form-confirm) {
+  display: none !important;
+}
+
+.form-confirm h2 {
+  margin-bottom: 12px;
+}
+
+.form-confirm-lead {
+  margin: 0 0 24px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.confirm-list {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.confirm-list dt {
+  margin: 0;
+  padding: 14px 0 0;
+  font-size: 13px;
+  color: var(--text-light);
+  letter-spacing: 0.06em;
+}
+
+.confirm-list dd {
+  margin: 0;
+  padding: 4px 0 14px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.btn-secondary {
+  display: inline-block;
+  padding: 10px 32px;
+  background: #fff;
+  color: var(--accent-dark);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--cream);
+}
+
+@media (max-width: 640px) {
+  .confirm-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
