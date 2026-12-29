@@ -197,6 +197,61 @@ a {
   letter-spacing: 0.35em;
 }
 
+/* スクロールしたときに上に固定して出す、メニューの細い帯（js/main.js が作る） */
+.sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px 32px;
+  background: rgba(243, 237, 226, 0.94);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.sticky-nav.is-shown {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.35s ease, visibility 0s;
+}
+
+.sticky-nav-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  color: var(--heading-color);
+}
+
+.sticky-nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.sticky-nav-links a {
+  padding: 4px 0;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  border-bottom: 1px solid transparent;
+  text-shadow: none;
+}
+
+.sticky-nav-links a:hover {
+  border-color: var(--text-light);
+}
+
+.sticky-nav-links a.active {
+  border-color: var(--text);
+}
+
 /* ==========================================================================
    トップページ
    ========================================================================== */
@@ -899,6 +954,11 @@ a {
 
 /* 動きを減らす設定の人には動かさない（js クラスも外される） */
 @media (prefers-reduced-motion: reduce) {
+  .sticky-nav,
+  .sticky-nav.is-shown {
+    transition: none;
+  }
+
   /* 流さず、指やマウスで横に動かして見られるようにする */
   .flower-gallery {
     overflow-x: auto;
@@ -1053,6 +1113,26 @@ a {
    スマホ（640px以下）
    ========================================================================== */
 @media (max-width: 640px) {
+  /* スマホでは店名を省いて、メニューだけの帯にする */
+  .sticky-nav {
+    justify-content: center;
+    padding: 6px 12px;
+  }
+
+  .sticky-nav-title {
+    display: none;
+  }
+
+  .sticky-nav-links {
+    gap: 14px;
+  }
+
+  .sticky-nav-links a {
+    padding: 10px 0;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
   .product-grid {
     grid-template-columns: 1fr;
     gap: 44px;

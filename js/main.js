@@ -1,3 +1,32 @@
+// スクロールすると、画面の上にメニューの細い帯を固定して出す。
+// ヘッダーのメニュー（.site-nav）のリンクをそのまま写して作るので、ページごとの手直しは要らない。
+(function () {
+  var nav = document.querySelector('.site-nav');
+  if (!nav) return;
+
+  var bar = document.createElement('div');
+  bar.className = 'sticky-nav';
+  var title = document.createElement('span');
+  title.className = 'sticky-nav-title';
+  title.textContent = 'Flower Garden';
+  var links = nav.cloneNode(true);
+  links.className = 'sticky-nav-links';
+  links.setAttribute('aria-label', 'メニュー（固定）');
+  bar.appendChild(title);
+  bar.appendChild(links);
+  document.body.appendChild(bar);
+
+  var shown = false;
+  function update() {
+    var past = window.scrollY > 180;
+    if (past !== shown) {
+      shown = past;
+      bar.classList.toggle('is-shown', past);
+    }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
 // スクロールして画面に入ったときに、要素をふわっと表示する。
 // 各ページの <head> にある小さなスクリプトが <html> に "js" クラスを付け、
 // css 側で「js クラスがあるときだけ、対象の要素を最初に隠す」ようにしている。
